@@ -188,74 +188,11 @@
             font-size: 13px;
         }
 
-        /* ================= SCENE STEP SWITCHER ================= */
-        .scene-nav {
-            max-width: 1160px;
-            width: 100%;
-            margin: 14px auto 0 auto;
-            padding: 0 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .step-pills {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .step-pill {
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            color: var(--text-muted);
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-size: 12.5px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            transition: all 0.2s;
-        }
-        .step-pill .num {
-            background: #e2e8f0;
-            color: #334155;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 700;
-        }
-        .step-pill.active {
-            background: var(--ueh-blue);
-            border-color: var(--ueh-blue);
-            color: #ffffff;
-            box-shadow: 0 2px 6px rgba(0, 51, 102, 0.22);
-        }
-        .step-pill.active .num {
-            background: var(--ueh-orange);
-            color: #ffffff;
-        }
-        .law-tag {
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            color: #1d4ed8;
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
         /* ================= MAIN CONTENT ================= */
         .container {
             max-width: 1160px;
             width: 100%;
-            margin: 14px auto 32px auto;
+            margin: 18px auto 32px auto;
             padding: 0 20px;
             flex: 1;
         }
@@ -544,7 +481,6 @@
         }
         body.mobile-qr-mode .browser-bar,
         body.mobile-qr-mode .portal-header,
-        body.mobile-qr-mode .scene-nav,
         body.mobile-qr-mode .phone-helper-bar {
             display: none !important;
         }
@@ -890,22 +826,6 @@
             <div class="avatar">TT</div>
         </div>
     </header>
-
-    <!-- STEP NAVIGATION -->
-    <div class="scene-nav">
-        <div class="step-pills">
-            <button class="step-pill active" id="pill-1" onclick="goStep(1)">
-                <span class="num">1</span> Hồ sơ SME Gỗ Minh Anh
-            </button>
-            <button class="step-pill" id="pill-2" onclick="goStep(2)">
-                <span class="num">2</span> Kết nối UEHFin
-            </button>
-            <button class="step-pill" id="pill-3" onclick="goStep(3)">
-                <span class="num">3</span> Xác thực
-            </button>
-        </div>
-        <span class="law-tag">Khung Open API: Thông tư 64/2024/TT-NHNN</span>
-    </div>
 
     <!-- MAIN VIEWPORT -->
     <main class="container">
@@ -1280,8 +1200,6 @@
             [1, 2, 3].forEach(n => {
                 const el = document.getElementById("step-" + n);
                 if (el) el.style.display = (n === step) ? "block" : "none";
-                const pill = document.getElementById("pill-" + n);
-                if (pill) pill.classList.toggle("active", n === step);
             });
 
             const addr = document.getElementById("address-text");
@@ -1319,7 +1237,6 @@
                 proofImg.src = generateSignedContractImage();
                 proofWrap.style.display = "block";
 
-                // Ẩn luôn 2 nút Từ chối / Đồng ý sau khi xác nhận
                 if (footerActions) footerActions.style.display = "none";
                 proofWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
             } else {
