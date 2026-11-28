@@ -506,11 +506,6 @@
             background: var(--ueh-blue);
             color: #ffffff;
         }
-        .btn-contract.signed {
-            background: #dcfce7;
-            border-color: #16a34a;
-            color: #15803d;
-        }
 
         .regulatory-footnote {
             background: #eff6ff;
@@ -609,7 +604,7 @@
         }
 
         .phone-body {
-            padding: 14px 16px;
+            padding: 14px 16px 20px 16px;
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -772,7 +767,7 @@
         /* ================= SIGNED CONTRACT IMAGE PREVIEW ================= */
         .signed-proof-wrap {
             display: none;
-            margin-top: 12px;
+            margin-top: 4px;
             text-align: center;
             background: #f8fafc;
             border: 1.5px dashed #16a34a;
@@ -794,7 +789,7 @@
             display: block;
         }
 
-        /* ================= MODAL (HỢP ĐỒNG KẾT NỐI) ================= */
+        /* ================= MODAL (HỢP ĐỒNG KẾT NỐI - CHỈ HIỆN ĐIỀU KHOẢN) ================= */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -808,7 +803,7 @@
         .modal-box {
             background: #ffffff;
             border-radius: 14px;
-            max-width: 620px;
+            max-width: 580px;
             width: 100%;
             max-height: 92vh;
             overflow-y: auto;
@@ -849,19 +844,7 @@
             border-top: 1px solid #e2e8f0;
             display: flex;
             justify-content: flex-end;
-            gap: 10px;
         }
-        .btn-sign-modal {
-            background: linear-gradient(90deg, #16a34a 0%, #15803d 100%);
-            color: #ffffff;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 7px;
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .btn-sign-modal:hover { filter: brightness(1.05); }
     </style>
 </head>
 <body>
@@ -1026,7 +1009,7 @@
                         <div class="api-connector">
                             <span class="api-label">Open API</span>
                             <div class="api-line"></div>
-                            <button class="btn-contract" id="btn-open-contract" onclick="openContractModal()">
+                            <button class="btn-contract" onclick="openContractModal()">
                                 📄 Hợp đồng kết nối
                             </button>
                         </div>
@@ -1134,14 +1117,14 @@
 
                         <div class="consent-result-banner" id="consent-banner"></div>
 
-                        <!-- ẢNH CHỨNG NHẬN ĐÃ KÝ HỢP ĐỒNG ỦY QUYỀN -->
+                        <!-- ẢNH CHỨNG NHẬN ĐÃ KÝ HỢP ĐỒNG ỦY QUYỀN (HIỆN SAU KHI BẤM ĐỒNG Ý) -->
                         <div class="signed-proof-wrap" id="consent-signed-proof">
-                            <p>📸 Ảnh chứng thư xác nhận hợp đồng ủy quyền đã ký số:</p>
+                            <p>📸 Chứng thư xác nhận hợp đồng ủy quyền đã ký số:</p>
                             <img id="consent-signed-img" class="signed-proof-img" alt="Chứng nhận hợp đồng đã ký">
                         </div>
                     </div>
 
-                    <div class="phone-footer-actions">
+                    <div class="phone-footer-actions" id="phone-footer-actions">
                         <button class="btn-reject" onclick="handleConsent(false)">Từ chối</button>
                         <button class="btn-approve" onclick="handleConsent(true)">Đồng ý</button>
                     </div>
@@ -1151,7 +1134,7 @@
 
     </main>
 
-    <!-- MODAL 1: HỢP ĐỒNG KẾT NỐI -->
+    <!-- MODAL: HỢP ĐỒNG KẾT NỐI (CHỈ HIỆN ĐIỀU KHOẢN) -->
     <div class="modal-backdrop" id="contract-modal">
         <div class="modal-box">
             <div class="modal-head">
@@ -1165,16 +1148,9 @@
                     <li><strong>Tiêu chuẩn kỹ thuật & bảo mật:</strong> Áp dụng cơ chế ủy quyền chuẩn quốc tế OAuth 2.0 / OpenID Connect kết hợp chứng thực song phương mTLS và mã hóa TLS 1.3; tuyệt đối không lưu trữ mật khẩu ngân hàng của khách hàng.</li>
                     <li><strong>Cơ sở pháp lý:</strong> Vận hành tuân thủ đầy đủ <strong>Khung Open API: Thông tư 64/2024/TT-NHNN</strong> và quyền kiểm soát dữ liệu theo <strong>Luật Bảo vệ dữ liệu cá nhân, hiệu lực 01/01/2026</strong>.</li>
                 </ul>
-
-                <!-- ẢNH CHỨNG NHẬN ĐÃ KÝ HỢP ĐỒNG KẾT NỐI -->
-                <div class="signed-proof-wrap" id="modal-signed-proof">
-                    <p>✅ Hợp đồng đã được ký điện tử thành công! Ảnh xác nhận lưu trữ trên hệ thống:</p>
-                    <img id="modal-signed-img" class="signed-proof-img" alt="Ảnh hợp đồng đã ký kết">
-                </div>
             </div>
             <div class="modal-foot">
-                <button class="btn-sign-modal" id="btn-sign-contract" onclick="signContractModal()">✍️ Đồng ý ký hợp đồng</button>
-                <button class="btn-top primary" onclick="closeModal('contract-modal')">Đóng</button>
+                <button class="btn-top primary" onclick="closeModal('contract-modal')">Đóng hợp đồng</button>
             </div>
         </div>
     </div>
@@ -1186,7 +1162,7 @@
             return `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} (GMT+7)`;
         }
 
-        function generateSignedContractImage(mode) {
+        function generateSignedContractImage() {
             const canvas = document.createElement("canvas");
             canvas.width = 820;
             canvas.height = 430;
@@ -1209,11 +1185,10 @@
             ctx.font = "bold 20px 'Segoe UI', Arial, sans-serif";
             ctx.fillText("UEHBANK × UEHFin — CHỨNG THƯ XÁC NHẬN KÝ HỢP ĐỒNG ĐIỆN TỬ", 26, 44);
 
-            const isConsent = (mode === "consent");
             const rows = [
                 {
                     label: "MÃ HỢP ĐỒNG / PHIÊN KÝ SỐ:",
-                    value: isConsent ? "HĐUQ-OB-UEH-2026-894 (Hồ sơ SME-0894)" : "HĐKN-API-2026/UEH-FIN"
+                    value: "HĐUQ-OB-UEH-2026-894 (Hồ sơ SME-0894)"
                 },
                 {
                     label: "BÊN TIẾP NHẬN DỮ LIỆU:",
@@ -1221,7 +1196,7 @@
                 },
                 {
                     label: "CHỦ THỂ KÝ XÁC NHẬN:",
-                    value: isConsent ? "Công ty TNHH SX & TM Gỗ Minh Anh (MST: 0318945210)" : "UEHBANK & Công ty Fintech UEHFin"
+                    value: "Công ty TNHH SX & TM Gỗ Minh Anh (MST: 0318945210)"
                 },
                 {
                     label: "THỜI GIAN KÝ ĐIỆN TỬ:",
@@ -1279,7 +1254,7 @@
             ctx.font = "12.5px 'Segoe UI', Arial, sans-serif";
             ctx.fillText("Ký số bởi:", stampX + 20, stampY + 112);
             ctx.font = "bold 13.5px 'Segoe UI', Arial, sans-serif";
-            ctx.fillText(isConsent ? "CÔNG TY TNHH GỖ MINH ANH" : "UEHBANK × UEHFIN GATEWAY", stampX + 20, stampY + 133);
+            ctx.fillText("CÔNG TY TNHH GỖ MINH ANH", stampX + 20, stampY + 133);
 
             ctx.font = "12.5px 'Segoe UI', Arial, sans-serif";
             ctx.fillText("Đơn vị chứng thực:", stampX + 20, stampY + 165);
@@ -1334,37 +1309,23 @@
             const banner = document.getElementById("consent-banner");
             const proofWrap = document.getElementById("consent-signed-proof");
             const proofImg = document.getElementById("consent-signed-img");
+            const footerActions = document.getElementById("phone-footer-actions");
 
             banner.style.display = "block";
             if (approved) {
                 [1, 2, 3].forEach(verifySource);
                 banner.classList.remove("rejected");
                 banner.innerHTML = "✅ Đã xác nhận đồng ý! Dữ liệu được mã hóa gửi về UEHBANK trong thời hạn 30 ngày.";
-                proofImg.src = generateSignedContractImage("consent");
+                proofImg.src = generateSignedContractImage();
                 proofWrap.style.display = "block";
+
+                // Ẩn luôn 2 nút Từ chối / Đồng ý sau khi xác nhận
+                if (footerActions) footerActions.style.display = "none";
+                proofWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
             } else {
                 banner.classList.add("rejected");
                 banner.innerHTML = "❌ Bạn đã từ chối chia sẻ dữ liệu. Không có thông tin nào được gửi đi.";
                 proofWrap.style.display = "none";
-            }
-        }
-
-        function signContractModal() {
-            const proofWrap = document.getElementById("modal-signed-proof");
-            const proofImg = document.getElementById("modal-signed-img");
-            const signBtn = document.getElementById("btn-sign-contract");
-            const mainContractBtn = document.getElementById("btn-open-contract");
-
-            proofImg.src = generateSignedContractImage("contract");
-            proofWrap.style.display = "block";
-
-            signBtn.innerText = "✓ Đã ký kết";
-            signBtn.disabled = true;
-            signBtn.style.opacity = "0.75";
-
-            if (mainContractBtn) {
-                mainContractBtn.classList.add("signed");
-                mainContractBtn.innerHTML = "✅ Hợp đồng đã ký kết";
             }
         }
 
